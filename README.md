@@ -29,6 +29,10 @@ payload blocked on the wire. Scan in the browser, in the terminal,
 or in CI. Nothing is uploaded: the web app is client-side, the CLI
 is offline by default, and secret values are never echoed.
 
+If a replay shows you a chain your scanner missed, a ⭐
+[star](https://github.com/omnilertlab/agent-killcam) helps other agent
+builders find it before an untrusted page finds them.
+
 ## Try it in 5 seconds — zero install, three traces
 
 Open the live killcam, pick a trace, press play. No account, no
