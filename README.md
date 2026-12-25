@@ -93,7 +93,12 @@ separation (approval gating + exact-origin egress allowlist), and a
 placeholder fix is never silently clean — unresolved placeholders
 stay visible as Tier 2 until you supply a real immutable pin.
 
-## CLI
+## CLI — coming with 0.1.0 (not yet on npm)
+
+> **Status:** npm currently holds only a `0.0.0` bootstrap placeholder for
+> `agent-killcam`; the `npx agent-killcam@0.1.0 …` commands below arrive with
+> the 0.1.0 trusted-publishing release and will not work yet. Until then, use
+> the live web version or clone this repository and run from source.
 
 ```sh
 npx agent-killcam@0.1.0 scan .            # offline by default; dangling = unknown, never guessed
@@ -105,8 +110,8 @@ npx agent-killcam@0.1.0 scan . --shield-md  # README shield snippet (below)
 
 Exit codes: `0` clean, `1` Tier 2, `2` Tier 0/1, `3` usage/IO.
 A truncated scan is floored at `1` — incomplete is never clean.
-Zero runtime dependencies; the npm package is published with OIDC
-provenance (no long-lived token) — see
+Zero runtime dependencies; the 0.1.0 release will be published via OIDC
+trusted publishing (no long-lived token) — see
 [`docs/release.md`](docs/release.md).
 
 ## GitHub Action — guard the PR
@@ -125,7 +130,7 @@ steps:
 ```
 
 `@v1` is the mutable major-version Action tag (distinct from the
-npm package version `0.1.0`); for the strictest pin, use
+upcoming npm package version `0.1.0`); for the strictest pin, use
 `omnilertlab/agent-killcam@<full-commit-SHA>` instead, as with
 `actions/checkout` above.
 Annotations on the diff, a step summary with the qualified corpus
@@ -134,7 +139,7 @@ explicitly opt into registry checks. Capture recipes for Claude
 Code, MCP clients, and Codex/`AGENTS.md`:
 [`docs/action-recipes.md`](docs/action-recipes.md).
 
-## README shield — prove your config is clean
+## README shield — prove your config is clean (with 0.1.0)
 
 ```sh
 npx agent-killcam@0.1.0 scan . --shield > agent-killcam-shield.svg
