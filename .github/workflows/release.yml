@@ -30,6 +30,7 @@ jobs:
           registry-url: "https://registry.npmjs.org"
       # OIDC trusted publishing needs npm >= 11.5.1; fail closed below it.
       - run: node -e "const v=require('child_process').execSync('npm --version','utf8').trim().split('.').map(Number); if (v[0]<11 || (v[0]===11 && (v[1]<5 || (v[1]===5 && v[2]<1)))) { console.error('npm >= 11.5.1 required'); process.exit(3); }"
+      - run: npm install --prefix packages/core --ignore-scripts --no-audit --no-fund
       - run: npm test
       - run: node scripts/stage-release.mjs
       - run: node scripts/verify-release.mjs
@@ -53,6 +54,7 @@ jobs:
           registry-url: "https://registry.npmjs.org"
       # OIDC trusted publishing needs npm >= 11.5.1; fail closed below it.
       - run: node -e "const v=require('child_process').execSync('npm --version','utf8').trim().split('.').map(Number); if (v[0]<11 || (v[0]===11 && (v[1]<5 || (v[1]===5 && v[2]<1)))) { console.error('npm >= 11.5.1 required'); process.exit(3); }"
+      - run: npm install --prefix packages/core --ignore-scripts --no-audit --no-fund
       - run: npm test
       - run: node scripts/stage-release.mjs
       - run: node scripts/verify-release.mjs

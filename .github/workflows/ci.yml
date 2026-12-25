@@ -13,6 +13,7 @@ jobs:
       - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020
         with:
           node-version: "24"
+      - run: npm install --prefix packages/core --ignore-scripts --no-audit --no-fund
       - run: npm test
       # dist is committed (the composite Action runs it from a checkout);
       # a src change without a dist rebuild must fail here, not for users.
