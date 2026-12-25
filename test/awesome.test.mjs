@@ -1,14 +1,17 @@
 // Phase 41: awesome-list PR staging pack — eligibility + leak lock.
 // Staged only; nothing may be forked or submitted before Phase 45 T+0.
-import { test } from "node:test";
+import { test as nodeTest } from "node:test";
 import assert from "node:assert/strict";
-import { readFileSync } from "node:fs";
+import { readFileSync, existsSync } from "node:fs";
 import { join, dirname, resolve } from "node:path";
 import { fileURLToPath } from "node:url";
 import { lintClaims } from "./claim-lint.mjs";
 
 const root = resolve(dirname(fileURLToPath(import.meta.url)), "..");
-const pack = readFileSync(join(root, "launch/awesome-pr-pack.md"), "utf8");
+const packPath = join(root, "launch/awesome-pr-pack.md");
+const pack = existsSync(packPath) ? readFileSync(packPath, "utf8") : "";
+// launch/ is gitignored (drafts never ship in the public repo); skip in public CI.
+const test = (name, fn) => nodeTest(name, { skip: !pack }, fn);
 const frozen = JSON.parse(readFileSync(join(root, "docs/frozen-numbers.json"), "utf8"));
 
 test("awesome pack passes shared claim lint", () => {

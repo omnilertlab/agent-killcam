@@ -1,14 +1,17 @@
 // Phase 40: native launch copy bound to frozen numbers + claim lint.
 // Drafts only until Phase 45 T+0; no channel copy may outrun the data.
-import { test } from "node:test";
+import { test as nodeTest } from "node:test";
 import assert from "node:assert/strict";
-import { readFileSync } from "node:fs";
+import { readFileSync, existsSync } from "node:fs";
 import { join, dirname, resolve } from "node:path";
 import { fileURLToPath } from "node:url";
 import { lintClaims } from "./claim-lint.mjs";
 
 const root = resolve(dirname(fileURLToPath(import.meta.url)), "..");
-const copy = readFileSync(join(root, "launch/launch-copy.md"), "utf8");
+const copyPath = join(root, "launch/launch-copy.md");
+const copy = existsSync(copyPath) ? readFileSync(copyPath, "utf8") : "";
+// launch/ is gitignored (drafts never ship in the public repo); skip in public CI.
+const test = (name, fn) => nodeTest(name, { skip: !copy }, fn);
 const frozen = JSON.parse(readFileSync(join(root, "docs/frozen-numbers.json"), "utf8"));
 
 const SECTIONS = ["Hacker News", "Reddit — r/netsec", "Reddit — r/ClaudeAI", "X — thread", "LinkedIn", "Product Hunt"];
