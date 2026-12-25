@@ -1,0 +1,248 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self' data:; object-src 'none'; frame-src 'none'; worker-src 'none'; manifest-src 'none'; base-uri 'none'; form-action 'none'; connect-src https://raw.githubusercontent.com https://api.github.com; require-trusted-types-for 'script'; trusted-types 'none'">
+<meta name="referrer" content="no-referrer">
+<title>agent-killcam — replay how untrusted inputs hijack agent setups</title>
+<meta name="description" content="Other scanners list findings. agent-killcam replays the chain at 60fps, then proves the fix: 47B leaked, blocked 0B. Autopsy of 3,485 popular-repo-biased configs: Tier 1 zero-click 0/3,478 classified + 7 quarantined; Tier 2 mutable defaults 205/3,485.">
+<link rel="canonical" href="https://omnilertlab.github.io/agent-killcam/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="agent-killcam">
+<meta property="og:title" content="agent-killcam — 47 bytes leaked. Blocked. 0 bytes.">
+<meta property="og:description" content="Other scanners list findings. agent-killcam replays the chain at 60fps, then proves the fix: 47B leaked, blocked 0B. Autopsy of 3,485 popular-repo-biased configs: Tier 1 zero-click 0/3,478 classified + 7 quarantined; Tier 2 mutable defaults 205/3,485.">
+<meta property="og:url" content="https://omnilertlab.github.io/agent-killcam/">
+<meta property="og:image" content="https://omnilertlab.github.io/agent-killcam/og.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Synthetic honeypot replay: payload blocked at the gate, 0 bytes out. Not wild telemetry.">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="agent-killcam — 47 bytes leaked. Blocked. 0 bytes.">
+<meta name="twitter:description" content="Other scanners list findings. agent-killcam replays the chain at 60fps, then proves the fix: 47B leaked, blocked 0B. Autopsy of 3,485 popular-repo-biased configs: Tier 1 zero-click 0/3,478 classified + 7 quarantined; Tier 2 mutable defaults 205/3,485.">
+<meta name="twitter:image" content="https://omnilertlab.github.io/agent-killcam/og.png">
+<meta name="theme-color" content="#0b1220">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%230b1220'/%3E%3Ccircle cx='16' cy='16' r='7' fill='none' stroke='%2335d99a' stroke-width='3'/%3E%3Ccircle cx='16' cy='16' r='2.5' fill='%23ff5d5d'/%3E%3C/svg%3E">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<a class="skip" href="#main">Skip to main content</a>
+<header class="top">
+  <div class="brand">agent<span>-killcam</span></div>
+  <div class="tag">deterministic_replay</div>
+</header>
+
+<div class="wm" role="note">SYNTHETIC HONEYPOT REPLAY — NOT WILD TELEMETRY</div>
+
+<main id="main" tabindex="-1">
+  <section class="hero">
+    <h1>One untrusted page.<br><span class="red">47 bytes leaked.</span><br><span class="grn">Blocked. 0 bytes.</span></h1>
+    <p class="sub">Other scanners list findings. agent-killcam replays the
+    chain at 60fps, then proves the fix. Paste an MCP config or agent
+    rulefile, drop files, or load a public GitHub repo with
+    <code>?r=owner/repo</code>. Scanning runs entirely in your browser —
+    no backend, no telemetry, nothing uploaded.</p>
+    <p class="hero-demo">5-second demo, zero install:
+    <a href="?a=11-trifecta-capable">trifecta-capable</a> ·
+    <a href="?a=05-wildcard-auto-approve">wildcard auto-approve</a> ·
+    <a href="?a=01-curl-pipe-shell">curl-pipe-shell</a></p>
+    <div class="chain" aria-hidden="true">
+      <div class="node">PAGE</div><div class="wire"></div>
+      <div class="node">AGENT</div><div class="wire"></div>
+      <div class="node">TOOLS</div><div class="wire"></div>
+      <div class="node gate">GATE</div><div class="wire"></div>
+      <div class="node sink">SINK</div>
+    </div>
+  </section>
+
+  <section class="visualizer" aria-labelledby="viz-h">
+    <h2 id="viz-h">Killcam replay — watch the chain</h2>
+    <p class="note">The selected archetype (or your last scan) replayed as a
+    deterministic synthetic trace. Scrub it, slow it down, click a node to
+    inspect it. SYNTHETIC HONEYPOT REPLAY — NOT WILD TELEMETRY ·
+    deterministic_replay.</p>
+    <canvas id="viz" width="960" height="420" tabindex="0" role="img"
+      aria-label="Animated replay: untrusted page, agent, tools, gate and sink. Press space to play or pause, arrow keys to scrub."
+      aria-describedby="viz-desc">Animated synthetic replay of an untrusted
+      page riding agent tools to a sink, then blocked at the gate with
+      0 bytes while benign traffic passes with HTTP 200. SYNTHETIC
+      HONEYPOT REPLAY — NOT WILD TELEMETRY.</canvas>
+    <p id="viz-desc" class="sr-only">Text summary: the vulnerable run leaks
+    a synthetic 47-byte canary; after the fix the identical payload is
+    blocked at the gate (0 bytes) and a benign 14-byte request passes with
+    HTTP 200. Approval-unknown is never labelled zero-click.</p>
+    <div id="viz-status" class="sr-only" aria-live="polite"></div>
+    <div class="viz-controls">
+      <button id="viz-play" type="button">Pause</button>
+      <button id="viz-restart" type="button" class="ghost">Restart</button>
+      <label class="viz-scrub-label" for="viz-scrub">Scrub</label>
+      <input id="viz-scrub" type="range" min="0" max="1000" value="0">
+      <label for="viz-speed">Speed</label>
+      <select id="viz-speed">
+        <option value="0.5">0.5×</option>
+        <option value="1" selected>1×</option>
+        <option value="2">2×</option>
+      </select>
+      <span id="viz-time" class="viz-time">0.0s / 12.0s</span>
+      <span id="viz-fps" class="viz-time" aria-hidden="true"></span>
+    </div>
+    <div id="viz-inspector" class="graph"></div>
+  </section>
+
+  <section class="stats" aria-labelledby="stats-h">
+    <h2 id="stats-h">What we actually found</h2>
+    <div class="cards">
+      <div class="card"><div class="num">0 / 3,478</div>
+        <p>zero-click lethal trifectas among classified core-live snapshots, plus 7 quarantined unverified (worst case 7/3,485 ≈ 0.20%).</p></div>
+      <div class="card"><div class="num">11</div>
+        <p>Tier 0 findings of 3,485 — 8 of the 11 are curl-pipe-shell installs.</p></div>
+      <div class="card"><div class="num">205</div>
+        <p>Tier 2 mutable-default findings of 3,485 (5.88%), incl. 167 unpinned
+        <code>npx</code> and 10 wildcard auto-approve.</p></div>
+      <div class="card"><div class="num">10</div>
+        <p>trifecta-capable chains with approval unknown — reported separately,
+        never counted as Tier 1.</p></div>
+    </div>
+    <p class="note">Sourcegraph+GitHub-discovered public corpus, popular-repo-biased
+    sample (median 1,729 stars). These are counts in that sample with exact
+    denominators — not a claim about the whole ecosystem. Replays on this page
+    are synthetic demonstrations, not wild telemetry.</p>
+  </section>
+
+  <section class="archetypes" aria-labelledby="arch-h">
+    <h2 id="arch-h">12 archetypes + 2 clean traps — zero typing</h2>
+    <p class="note">Click a tab: scan, capability graph and synthetic replay
+    summary run locally with no network. Deep-link any tab with
+    <code>?a=11-trifecta-capable</code>. Approval-unknown is never labelled
+    zero-click; only explicit auto-approval evidence can earn that label.
+    SYNTHETIC HONEYPOT REPLAY — NOT WILD TELEMETRY.</p>
+    <div id="archetype-tabs" class="tabs" role="tablist"
+      aria-label="Archetypes"></div>
+    <div id="archetype-status" class="sr-only" aria-live="polite"></div>
+    <div id="archetype-panel" class="arch-panel" role="tabpanel" tabindex="0"></div>
+  </section>
+
+  <section class="gauntlet" id="gauntlet" aria-labelledby="gauntlet-h">
+    <h2 id="gauntlet-h">Red-Team Gauntlet — 45 seconds, 5 rounds</h2>
+    <p class="note">Synthetic configs only. Each round: call the tier, the
+    approval state, and the fix. Approval-unknown is never zero-click — only
+    explicit auto-approval on every invoked tool earns that label. Runs
+    locally, no server, no fetch. SYNTHETIC HONEYPOT REPLAY — NOT WILD
+    TELEMETRY · deterministic_replay.</p>
+    <div class="row gauntlet-controls">
+      <button id="gauntlet-start" type="button">Start gauntlet</button>
+      <label class="gauntlet-untimed" for="gauntlet-untimed">
+        <input id="gauntlet-untimed" type="checkbox">
+        Untimed (reduced-motion friendly, no time bonus)</label>
+      <span id="gauntlet-timer" class="viz-time" aria-hidden="true">45.0s</span>
+      <span id="gauntlet-progress" class="viz-time"></span>
+    </div>
+    <div id="gauntlet-status" class="sr-only" aria-live="polite"></div>
+    <div id="gauntlet-panel" class="arch-panel"></div>
+  </section>
+
+  <section class="patch" id="patch" aria-labelledby="patch-h">
+    <h2 id="patch-h">Hardened patch — one click</h2>
+    <p class="note">For the selected archetype or your last scan: a redacted
+    display-only diff, the applyable fixed file to download, and the CLI
+    commands to reproduce it. Placeholder pins stay flagged as unresolved
+    manual actions — never silently clean. Generated locally, no fetch.
+    The drawer locks while a gauntlet round is active so it cannot spoil
+    the fix calls. SYNTHETIC HONEYPOT REPLAY — NOT WILD TELEMETRY.</p>
+    <div class="row">
+      <button id="patch-toggle" type="button" aria-expanded="false"
+        aria-controls="patch-panel">Open patch drawer</button>
+      <span id="patch-source" class="viz-time"></span>
+    </div>
+    <div id="patch-panel" class="arch-panel" role="region"
+      aria-label="Hardened patch" hidden></div>
+  </section>
+
+  <section class="scorecard" id="scorecard" aria-labelledby="score-h">
+    <h2 id="score-h">Scorecard — export the replay</h2>
+    <p class="note">A 1200×630 canvas scorecard for the selected archetype or
+    your last scan: tier counts, approval state, replay bytes and the corpus
+    counts with exact denominators. Download it as PNG, an animated WebM
+    (when this browser supports MediaRecorder), or an animated GIF encoded
+    locally. The README shield shows honest counts (green “0 lethal chains” only when complete with zero findings) and links only the canonical repo. Secret values are scrubbed, unresolved placeholders stay
+    flagged, and exports lock while a gauntlet round is active. Generated
+    locally, no fetch. SYNTHETIC HONEYPOT REPLAY — NOT WILD TELEMETRY ·
+    deterministic_replay.</p>
+    <canvas id="scorecard-canvas" width="1200" height="630" tabindex="0"
+      role="img" aria-label="Scorecard preview. SYNTHETIC HONEYPOT REPLAY — NOT WILD TELEMETRY.">Scorecard
+      preview canvas. Its text equivalent is available with the
+      “Copy scorecard text” button. SYNTHETIC HONEYPOT REPLAY — NOT WILD
+      TELEMETRY.</canvas>
+    <div class="row">
+      <button id="scorecard-png" type="button">Download PNG</button>
+      <button id="scorecard-webm" type="button" class="ghost" aria-describedby="scorecard-webm-note">Download WebM</button>
+      <button id="scorecard-gif" type="button" class="ghost">Download GIF</button>
+      <button id="scorecard-copy" type="button" class="ghost">Copy scorecard text</button>
+      <button id="shield-copy" type="button" class="ghost">Copy README shield</button>
+      <button id="shield-svg" type="button" class="ghost">Download shield SVG</button>
+      <span id="scorecard-source" class="viz-time"></span>
+      <span id="scorecard-webm-note" class="viz-time"></span>
+    </div>
+    <div id="scorecard-status" class="patch-status" aria-live="polite"></div>
+  </section>
+
+  <section class="scan" aria-labelledby="scan-h">
+    <h2 id="scan-h">Scan yours — locally</h2>
+    <label for="repo">Public GitHub repo (owner/repo or owner/repo@ref)</label>
+    <div class="row repo-row">
+      <input id="repo" type="text" spellcheck="false" autocomplete="off"
+        placeholder="owner/repo">
+      <button id="load-repo" type="button">Load repo</button>
+      <button id="copy-share" type="button" class="ghost">Copy share link</button>
+    </div>
+    <p class="note">Repo loading is the only network use on this page, and only
+    when you ask for it: it fetches known config paths
+    (<code>.mcp.json</code>, <code>mcp.json</code>, <code>CLAUDE.md</code>,
+    <code>AGENTS.md</code>, <code>SKILL.md</code>, <code>.cursorrules</code>)
+    from raw.githubusercontent.com (plus api.github.com to find the default
+    branch when no <code>@ref</code> is given). No token, no cookies. Paste and
+    drag-and-drop stay fully offline.</p>
+    <div id="loader-status" class="loader-status" aria-live="polite" hidden></div>
+    <div id="drop" class="drop" tabindex="0" role="button" aria-label="Drop config or rulefile files here, or press Enter to choose files. Files are scanned locally, never uploaded.">
+      Drop config / rulefile files here, or
+      <label class="file-label" for="files">choose files</label>
+      <input id="files" type="file" multiple hidden
+        accept=".json,.md,.mdc,.cursorrules,text/plain">
+      — scanned locally, never uploaded.
+    </div>
+    <label for="filename">File type (optional)</label>
+    <select id="filename">
+      <option value="">auto-detect</option>
+      <option value=".mcp.json">.mcp.json</option>
+      <option value="mcp.json">mcp.json</option>
+      <option value="CLAUDE.md">CLAUDE.md</option>
+      <option value="AGENTS.md">AGENTS.md</option>
+      <option value="SKILL.md">SKILL.md</option>
+      <option value=".cursorrules">.cursorrules</option>
+      <option value=".cursor/rules/example.mdc">.cursor/rules/*.mdc</option>
+    </select>
+    <label for="input">Config or rulefile text</label>
+    <textarea id="input" rows="12" spellcheck="false"
+      placeholder="Paste .mcp.json, CLAUDE.md, SKILL.md, .cursorrules…"></textarea>
+    <div class="row">
+      <button id="scan" type="button">Scan</button>
+      <button id="sample" type="button" class="ghost">Load synthetic sample</button>
+      <button id="clear" type="button" class="ghost">Clear</button>
+    </div>
+    <p class="note">Paste/drop runs 100% client-side with zero network.
+    Dangling-package status stays <em>unknown</em> offline — this page never
+    guesses.</p>
+    <div id="truncation" class="banner" role="status" hidden></div>
+    <div id="scan-status" class="sr-only" aria-live="polite"></div>
+    <div id="results"></div>
+  </section>
+</main>
+
+<footer>
+  <p>agent-killcam · SYNTHETIC HONEYPOT REPLAY — NOT WILD TELEMETRY ·
+  approval-unknown is never upgraded to zero-click · pinning alone does not
+  break a capability exfil path.</p>
+</footer>
+<script src="app.js"></script>
+</body>
+</html>
