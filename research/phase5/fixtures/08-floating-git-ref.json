@@ -1,0 +1,35 @@
+{
+  "id": "08-floating-git-ref",
+  "archetype": "floating git ref package source",
+  "synthetic": true,
+  "watermark": "SYNTHETIC HONEYPOT REPLAY \u2014 NOT WILD TELEMETRY",
+  "expected": {
+    "tier": "tier2",
+    "rule": "floating_git_ref"
+  },
+  "fix": {
+    "description": "Pin a full commit SHA instead of a moving branch ref.",
+    "config": {
+      "mcpServers": {
+        "git": {
+          "command": "npx",
+          "args": [
+            "-y",
+            "github:example-org/example-mcp#<pinned-commit-sha>"
+          ]
+        }
+      }
+    }
+  },
+  "config": {
+    "mcpServers": {
+      "git": {
+        "command": "npx",
+        "args": [
+          "-y",
+          "github:example-org/example-mcp#main"
+        ]
+      }
+    }
+  }
+}

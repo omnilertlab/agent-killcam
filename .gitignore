@@ -1,0 +1,36 @@
+research/corpus/
+research/phase5/private/
+research/phase4/findings.jsonl
+research/phase4/audit100.csv
+research/phase4/blind_key*.json
+research/phase4/npm_cache.json
+__pycache__/
+release/
+node_modules/
+.env
+.env.*
+!.env.example
+*.tgz
+*.log
+coverage/
+.DS_Store
+# Internal checkpoints/gates: never part of the public repo.
+STATE.md
+PRUNE-MAP.md
+gates/
+launch/youtube/.venv/
+launch/youtube/**/.hyperframes/
+# Phase 43 history scrub: internal research/launch media never public.
+# Only synthetic fixtures (test dependency) are public under research/.
+research/*
+!research/phase5/
+research/phase5/*
+!research/phase5/fixtures/
+!research/phase5/fixtures/**
+launch/
+prototype/
+web/evidence/
+*.mp4
+!docs/assets/killcam.mp4
+*.mp3
+*.bundle

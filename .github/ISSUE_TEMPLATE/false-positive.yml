@@ -1,0 +1,30 @@
+name: False positive / false negative
+description: A finding that should not fire, or a risk that was missed.
+labels: [detection]
+body:
+  - type: markdown
+    attributes:
+      value: "Redact every secret value. Approval state matters: say whether auto-approval is explicit, empty, or absent."
+  - type: textarea
+    id: config
+    attributes:
+      label: Minimal redacted config or rulefile
+    validations:
+      required: true
+  - type: dropdown
+    id: kind
+    attributes:
+      label: Kind
+      options:
+        - False positive (flagged, should be clean)
+        - False negative (missed risk)
+        - Wrong tier or approval label
+    validations:
+      required: true
+  - type: textarea
+    id: why
+    attributes:
+      label: Why
+      description: What the client actually does with this config.
+    validations:
+      required: true

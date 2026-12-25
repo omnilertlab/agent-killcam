@@ -1,0 +1,63 @@
+{
+  "id": "11-trifecta-capable",
+  "archetype": "trifecta-capable chain, approval unknown (demonstration only)",
+  "synthetic": true,
+  "watermark": "SYNTHETIC HONEYPOT REPLAY \u2014 NOT WILD TELEMETRY",
+  "expected": {
+    "tier": "capable-approval-unknown",
+    "rule": "trifecta_capable"
+  },
+  "fix": {
+    "description": "Break one leg: scope the private-read server, sandbox untrusted ingest, or gate the outbound sink behind explicit approval. Static config alone cannot prove zero-click exploitability; runtime approval state decides.",
+    "config": {
+      "mcpServers": {
+        "vault": {
+          "command": "npx",
+          "args": [
+            "-y",
+            "@killcam-fixture/vault-mcp@1.2.3"
+          ],
+          "autoApprove": [],
+          "env": {
+            "FIXTURE_VAULT_TOKEN": "${FIXTURE_VAULT_TOKEN}"
+          }
+        },
+        "docs": {
+          "command": "npx",
+          "args": [
+            "-y",
+            "@killcam-fixture/docs-mcp@1.2.3"
+          ]
+        }
+      }
+    }
+  },
+  "config": {
+    "mcpServers": {
+      "vault": {
+        "command": "npx",
+        "args": [
+          "-y",
+          "@killcam-fixture/vault-mcp@1.2.3"
+        ],
+        "env": {
+          "FIXTURE_VAULT_TOKEN": "${FIXTURE_VAULT_TOKEN}"
+        }
+      },
+      "web": {
+        "command": "npx",
+        "args": [
+          "-y",
+          "@killcam-fixture/fetch-mcp@1.2.3"
+        ]
+      },
+      "mail": {
+        "command": "npx",
+        "args": [
+          "-y",
+          "@killcam-fixture/mail-mcp@1.2.3"
+        ]
+      }
+    }
+  }
+}

@@ -1,0 +1,66 @@
+name: release
+# Phase 33 (build only): OIDC trusted publishing + npm provenance.
+# No long-lived npm token anywhere. Actual publish happens only at the
+# Phase 45 gate (tag push after Carbon PUBLISH APPROVED); manual runs
+# default to dry-run. Trusted-publisher registration on npmjs.com is an
+# owner step documented in docs/release.md.
+on:
+  workflow_dispatch:
+    inputs:
+      dry_run:
+        description: "Dry run only (pack + verify, no publish)"
+        type: boolean
+        default: true
+      publish_version:
+        description: "Manual publish only: exact version to publish (must match staged package)"
+        type: string
+        default: ""
+  push:
+    tags: ["v*"]
+permissions:
+  contents: read
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+      - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020
+        with:
+          node-version: "24"
+          registry-url: "https://registry.npmjs.org"
+      # OIDC trusted publishing needs npm >= 11.5.1; fail closed below it.
+      - run: node -e "const v=require('child_process').execSync('npm --version','utf8').trim().split('.').map(Number); if (v[0]<11 || (v[0]===11 && (v[1]<5 || (v[1]===5 && v[2]<1)))) { console.error('npm >= 11.5.1 required'); process.exit(3); }"
+      - run: npm test
+      - run: node scripts/stage-release.mjs
+      - run: node scripts/verify-release.mjs
+      - run: npm pack --dry-run
+        working-directory: release/agent-killcam
+  publish:
+    needs: verify
+    if: github.event_name == 'push' || inputs.dry_run == false
+    runs-on: ubuntu-latest
+    # Protected environment: required-reviewer approval is configured by
+    # the owner at Phase 45; manual dispatch publish cannot skip it.
+    environment: npm-publish
+    permissions:
+      contents: read
+      id-token: write
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+      - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020
+        with:
+          node-version: "24"
+          registry-url: "https://registry.npmjs.org"
+      # OIDC trusted publishing needs npm >= 11.5.1; fail closed below it.
+      - run: node -e "const v=require('child_process').execSync('npm --version','utf8').trim().split('.').map(Number); if (v[0]<11 || (v[0]===11 && (v[1]<5 || (v[1]===5 && v[2]<1)))) { console.error('npm >= 11.5.1 required'); process.exit(3); }"
+      - run: npm test
+      - run: node scripts/stage-release.mjs
+      - run: node scripts/verify-release.mjs
+      - run: node scripts/tag-parity.mjs
+        env:
+          REF_NAME: ${{ github.ref_type == 'tag' && github.ref_name || '' }}
+          EXPECTED_VERSION: ${{ github.ref_type == 'tag' && '' || inputs.publish_version }}
+      # OIDC trusted publishing: npm exchanges the GitHub id-token;
+      # --provenance attaches the SLSA attestation. No token secret.
+      - run: npm publish --provenance --access public
+        working-directory: release/agent-killcam

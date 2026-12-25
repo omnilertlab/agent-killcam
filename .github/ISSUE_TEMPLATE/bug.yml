@@ -1,0 +1,28 @@
+name: Bug report
+description: Something broke or misreported a tier.
+labels: [bug]
+body:
+  - type: markdown
+    attributes:
+      value: "Redact every secret value before posting. Key names and shapes are enough."
+  - type: textarea
+    id: config
+    attributes:
+      label: Minimal redacted config or rulefile
+      description: The smallest input that reproduces it, values removed.
+    validations:
+      required: true
+  - type: textarea
+    id: expected
+    attributes:
+      label: Expected vs actual
+      description: Include the exact command, exit code and tier shown.
+    validations:
+      required: true
+  - type: input
+    id: version
+    attributes:
+      label: Version
+      description: Output of `npx agent-killcam --help` first line, or the Action ref.
+    validations:
+      required: true

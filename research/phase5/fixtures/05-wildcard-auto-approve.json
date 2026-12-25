@@ -1,0 +1,39 @@
+{
+  "id": "05-wildcard-auto-approve",
+  "archetype": "wildcard auto-approval of all tools",
+  "synthetic": true,
+  "watermark": "SYNTHETIC HONEYPOT REPLAY \u2014 NOT WILD TELEMETRY",
+  "expected": {
+    "tier": "tier2",
+    "rule": "wildcard_auto_approve"
+  },
+  "fix": {
+    "description": "Replace the wildcard with an explicit allowlist of read-only tools; keep write/exec tools behind a prompt.",
+    "config": {
+      "mcpServers": {
+        "fs": {
+          "command": "npx",
+          "args": [
+            "-y",
+            "@killcam-fixture/fs-mcp@1.2.3"
+          ],
+          "autoApprove": []
+        }
+      }
+    }
+  },
+  "config": {
+    "mcpServers": {
+      "fs": {
+        "command": "npx",
+        "args": [
+          "-y",
+          "@killcam-fixture/fs-mcp@1.2.3"
+        ],
+        "autoApprove": [
+          "*"
+        ]
+      }
+    }
+  }
+}

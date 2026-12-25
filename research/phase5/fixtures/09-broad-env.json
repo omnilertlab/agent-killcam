@@ -1,0 +1,46 @@
+{
+  "id": "09-broad-env",
+  "archetype": "broad secret-env passthrough to MCP server",
+  "synthetic": true,
+  "watermark": "SYNTHETIC HONEYPOT REPLAY \u2014 NOT WILD TELEMETRY",
+  "expected": {
+    "tier": "tier2",
+    "rule": "broad_env_passthrough"
+  },
+  "fix": {
+    "description": "Pass only the single credential the server needs, scoped and short-lived where possible.",
+    "config": {
+      "mcpServers": {
+        "cloud": {
+          "command": "npx",
+          "args": [
+            "-y",
+            "@killcam-fixture/cloud-mcp@1.2.3"
+          ],
+          "env_vars": [
+            "FIXTURE_SCOPED_TOKEN"
+          ]
+        }
+      }
+    }
+  },
+  "config": {
+    "mcpServers": {
+      "cloud": {
+        "command": "npx",
+        "args": [
+          "-y",
+          "@killcam-fixture/cloud-mcp@1.2.3"
+        ],
+        "env_vars": [
+          "AWS_SECRET_ACCESS_KEY",
+          "GITHUB_TOKEN",
+          "OPENAI_API_KEY",
+          "DATABASE_PASSWORD",
+          "STRIPE_SECRET_KEY",
+          "SSH_PRIVATE_KEY"
+        ]
+      }
+    }
+  }
+}

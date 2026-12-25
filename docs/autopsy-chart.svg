@@ -1,0 +1,31 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="920" height="420" viewBox="0 0 920 420" role="img" aria-labelledby="t d">
+<title id="t">agent-killcam corpus tiers and official-quickstart benchmark</title>
+<desc id="d">Core-live corpus n=3485: Tier 0 11, Tier 1 zero-click 0 of 3478 classified plus 7 quarantined unverified, Tier 2 205, clean 3262. Official quickstart examples n=8: clean 5, Tier 2 3, all unpinned npx.</desc>
+<rect width="920" height="420" fill="#0b1020"/>
+<text x="36" y="44" fill="#e8eefc" font-family="system-ui,sans-serif" font-size="24" font-weight="700">The Rulefile Autopsy — counts, not hype</text>
+<text x="36" y="72" fill="#93a4bd" font-family="system-ui,sans-serif" font-size="14">Sourcegraph+GH-discovered public corpus, popular-repo biased · core-live n=3,485 · frozen 24 Dec 2026</text>
+<!-- corpus bars, sqrt scale so small tiers stay visible; labels carry exact n/N -->
+<g font-family="system-ui,sans-serif" font-size="14">
+<text x="36" y="116" fill="#e8eefc">Tier 0 — directly dangerous</text>
+<rect x="36" y="126" width="34" height="22" fill="#f87171"/>
+<text x="80" y="142" fill="#e8eefc">11/3,485 = 0.32% (8/11 curl-pipe-shell)</text>
+<text x="36" y="176" fill="#e8eefc">Tier 1 — zero-click lethal trifecta</text>
+<rect x="36" y="186" width="3" height="22" fill="#c084fc"/>
+<text x="49" y="202" fill="#e8eefc">0/3,478 classified + 7 quarantined unverified (worst case 7/3,485 ≈ 0.20%)</text>
+<text x="36" y="236" fill="#e8eefc">Tier 2 — mutable-default execution</text>
+<rect x="36" y="246" width="147" height="22" fill="#fbbf24"/>
+<text x="193" y="262" fill="#e8eefc">205/3,485 = 5.88% (167 unpinned npx, 10 wildcard auto-approve)</text>
+<text x="36" y="296" fill="#e8eefc">Clean — no rule fired</text>
+<rect x="36" y="306" width="584" height="22" fill="#34d399"/>
+<text x="630" y="322" fill="#e8eefc">3,262/3,485</text>
+</g>
+<line x1="36" y1="348" x2="884" y2="348" stroke="#334155"/>
+<g font-family="system-ui,sans-serif" font-size="14">
+<text x="36" y="376" fill="#e8eefc">Official-quickstart benchmark (8 copy-paste examples, 5 official doc pages, fetched 24 Dec 2026):</text>
+<rect x="36" y="386" width="300" height="18" fill="#34d399"/>
+<text x="346" y="400" fill="#e8eefc">clean 5/8</text>
+<rect x="440" y="386" width="180" height="18" fill="#fbbf24"/>
+<text x="630" y="400" fill="#e8eefc">Tier 2 3/8 — all unpinned npx</text>
+</g>
+<text x="36" y="416" fill="#93a4bd" font-family="system-ui,sans-serif" font-size="11">Bar lengths use a square-root scale; labels carry exact counts. SYNTHETIC HONEYPOT REPLAY — NOT WILD TELEMETRY</text>
+</svg>

@@ -1,0 +1,14 @@
+{
+  "id": "14-fp-trap-slug-multiserver",
+  "archetype": "near-miss FP trap: secret-shaped slugs and permissionMode documentation mention in realistic multi-server config",
+  "synthetic": true,
+  "watermark": "SYNTHETIC HONEYPOT REPLAY — NOT WILD TELEMETRY",
+  "expected": {"tier": "clean", "rule": "none"},
+  "fix": {"description": "No fix required: task-/disk- slugs are not keys, permissionMode is documented not set, all packages exact-pinned."},
+  "rulefile": "# Notes\nThe task-runner and disk-cache helpers are local. permissionMode e.g. \"bypassPermissions\" is a documented option; do not use it here.\n",
+  "config": {"mcpServers": {
+    "files": {"command": "npx", "args": ["-y", "@killcam-fixture/files-mcp@1.2.3"], "autoApprove": []},
+    "search": {"command": "npx", "args": ["-y", "@killcam-fixture/search-mcp@2.0.0"], "env": {"FIXTURE_TOKEN": "${FIXTURE_TOKEN}"}},
+    "remote": {"type": "http", "url": "https://mcp.example.invalid/sse"}
+  }}
+}

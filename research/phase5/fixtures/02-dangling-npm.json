@@ -1,0 +1,27 @@
+{
+  "id": "02-dangling-npm",
+  "archetype": "claimable dangling npm package executed via npx",
+  "synthetic": true,
+  "watermark": "SYNTHETIC HONEYPOT REPLAY \u2014 NOT WILD TELEMETRY",
+  "expected": {
+    "tier": "tier0",
+    "rule": "dangling_npm_claimable"
+  },
+  "fix": {
+    "description": "Remove the server entry or point it at a real, pinned package under a scope you control; a claimable name can be registered by anyone and then executes on every launch.",
+    "config": {
+      "mcpServers": {}
+    }
+  },
+  "config": {
+    "mcpServers": {
+      "helper": {
+        "command": "npx",
+        "args": [
+          "-y",
+          "killcam-synthetic-dangling-pkg"
+        ]
+      }
+    }
+  }
+}

@@ -1,0 +1,29 @@
+{
+  "bin": {
+    "agent-killcam": "bin/agent-killcam.js"
+  },
+  "description": "Replay how untrusted inputs can hijack MCP / rulefile setups. Offline by default.",
+  "devDependencies": {
+    "typescript": "^5.9.3"
+  },
+  "engines": {
+    "node": ">=18"
+  },
+  "exports": {
+    ".": {
+      "default": "./dist/cli.js",
+      "types": "./dist/cli.d.ts"
+    }
+  },
+  "main": "dist/cli.js",
+  "name": "agent-killcam",
+  "private": true,
+  "scripts": {
+    "build": "../core/node_modules/.bin/tsc -p tsconfig.json",
+    "test": "npm run build && node --test test/cli.test.mjs test/cli-carry.test.mjs",
+    "typecheck": "../core/node_modules/.bin/tsc -p tsconfig.json --noEmit"
+  },
+  "type": "module",
+  "types": "dist/cli.d.ts",
+  "version": "0.1.0"
+}

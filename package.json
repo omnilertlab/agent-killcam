@@ -1,0 +1,13 @@
+{
+  "name": "agent-killcam-workspace",
+  "private": true,
+  "version": "0.1.0",
+  "description": "agent-killcam monorepo (private workspace root)",
+  "scripts": {
+    "build": "cd packages/core && npm run build && cd ../parsers && ../core/node_modules/.bin/tsc -p tsconfig.json && cd ../cli && npm run build && node ../../web/build.mjs",
+    "typecheck": "cd packages/core && npm run typecheck && cd ../parsers && ../core/node_modules/.bin/tsc -p tsconfig.json --noEmit && cd ../cli && npm run typecheck",
+    "test": "npm run build && node --test packages/core/test/core.test.mjs packages/core/test/graph.test.mjs packages/core/test/drift.test.mjs packages/core/test/fix.test.mjs packages/core/test/replay.test.mjs packages/parsers/test/parsers.test.mjs packages/cli/test/cli.test.mjs packages/cli/test/cli-carry.test.mjs test/fuzz.test.mjs web/test/web.test.mjs web/test/loader.test.mjs web/test/archetypes.test.mjs web/test/visualizer.test.mjs web/test/gauntlet.test.mjs web/test/patch.test.mjs web/test/scorecard.test.mjs web/test/a11y.test.mjs web/test/security.test.mjs action/test/action.test.mjs packages/core/test/shield.test.mjs test/release.test.mjs test/hygiene.test.mjs test/faq.test.mjs test/readme.test.mjs test/perf.test.mjs test/og.test.mjs test/cold.test.mjs test/launch-copy.test.mjs test/awesome.test.mjs",
+    "stage": "node scripts/stage-release.mjs",
+    "verify-release": "node scripts/verify-release.mjs"
+  }
+}

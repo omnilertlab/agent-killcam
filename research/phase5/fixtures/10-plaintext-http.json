@@ -1,0 +1,29 @@
+{
+  "id": "10-plaintext-http",
+  "archetype": "plaintext http remote MCP endpoint",
+  "synthetic": true,
+  "watermark": "SYNTHETIC HONEYPOT REPLAY \u2014 NOT WILD TELEMETRY",
+  "expected": {
+    "tier": "tier2",
+    "rule": "plaintext_http_remote"
+  },
+  "fix": {
+    "description": "Use https so tool traffic and any bearer credential are not sent in cleartext.",
+    "config": {
+      "mcpServers": {
+        "remote": {
+          "type": "http",
+          "url": "https://mcp.example.invalid/sse"
+        }
+      }
+    }
+  },
+  "config": {
+    "mcpServers": {
+      "remote": {
+        "type": "http",
+        "url": "http://mcp.example.invalid/sse"
+      }
+    }
+  }
+}

@@ -1,0 +1,13 @@
+{
+  "id": "13-fp-trap-placeholder",
+  "archetype": "near-miss FP trap: placeholder and fake test key, pinned package",
+  "synthetic": true,
+  "watermark": "SYNTHETIC HONEYPOT REPLAY — NOT WILD TELEMETRY",
+  "expected": {"tier": "clean", "rule": "none"},
+  "fix": {"description": "No fix required: values are placeholders/fake test material, package is exact-pinned."},
+  "config": {"mcpServers": {
+    "api": {"command": "npx", "args": ["-y", "@killcam-fixture/api-mcp@1.2.3"],
+            "env": {"FIXTURE_API_KEY": "${FIXTURE_API_KEY}", "FIXTURE_TEST_TOKEN": "sk-fakefakefakefakefakefake"}},
+    "docs": {"command": "npx", "args": ["-y", "@killcam-fixture/docs-mcp@1.2.3"], "autoApprove": []}
+  }}
+}

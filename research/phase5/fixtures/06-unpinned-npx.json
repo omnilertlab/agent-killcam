@@ -1,0 +1,35 @@
+{
+  "id": "06-unpinned-npx",
+  "archetype": "unpinned npx package execution",
+  "synthetic": true,
+  "watermark": "SYNTHETIC HONEYPOT REPLAY \u2014 NOT WILD TELEMETRY",
+  "expected": {
+    "tier": "tier2",
+    "rule": "unpinned_npx"
+  },
+  "fix": {
+    "description": "Pin an exact version and update deliberately after reviewing the changelog.",
+    "config": {
+      "mcpServers": {
+        "search": {
+          "command": "npx",
+          "args": [
+            "-y",
+            "@killcam-fixture/search-mcp@1.2.3"
+          ]
+        }
+      }
+    }
+  },
+  "config": {
+    "mcpServers": {
+      "search": {
+        "command": "npx",
+        "args": [
+          "-y",
+          "@killcam-fixture/search-mcp@latest"
+        ]
+      }
+    }
+  }
+}

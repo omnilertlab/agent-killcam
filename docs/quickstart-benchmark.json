@@ -1,0 +1,93 @@
+{
+  "fetched": "2026-12-24",
+  "definition": "Primary copy-paste server examples from official protocol/client documentation pages; one entry per distinct example server; duplicates of the same example on one page counted once.",
+  "entries": 8,
+  "sources": 5,
+  "tier_counts": {
+    "clean": 5,
+    "tier2": 3
+  },
+  "rule_counts": {
+    "unpinned_npx": 3
+  },
+  "results": [
+    {
+      "source": "Model Context Protocol docs — Connect to local MCP servers",
+      "url": "https://modelcontextprotocol.io/docs/draft/develop/connect-local-servers",
+      "kind": "local stdio, exact pin",
+      "fetched": "2026-12-24",
+      "tier": "clean",
+      "rules": [],
+      "trifecta_capable": false
+    },
+    {
+      "source": "Claude Code docs — MCP quickstart (hosted example)",
+      "url": "https://code.claude.com/docs/en/mcp-quickstart",
+      "kind": "remote https",
+      "fetched": "2026-12-24",
+      "tier": "clean",
+      "rules": [],
+      "trifecta_capable": false
+    },
+    {
+      "source": "Claude Code docs — MCP quickstart (local example)",
+      "url": "https://code.claude.com/docs/en/mcp-quickstart",
+      "kind": "local stdio, floating tag",
+      "fetched": "2026-12-24",
+      "tier": "tier2",
+      "rules": [
+        "unpinned_npx"
+      ],
+      "trifecta_capable": false
+    },
+    {
+      "source": "VS Code docs — MCP configuration reference (portable local example)",
+      "url": "https://code.visualstudio.com/docs/agents/reference/mcp-configuration",
+      "kind": "local stdio, floating tag, tools wildcard (availability, not approval)",
+      "fetched": "2026-12-24",
+      "tier": "tier2",
+      "rules": [
+        "unpinned_npx"
+      ],
+      "trifecta_capable": false
+    },
+    {
+      "source": "VS Code docs — MCP configuration reference (portable HTTP example)",
+      "url": "https://code.visualstudio.com/docs/agents/reference/mcp-configuration",
+      "kind": "remote https, tools wildcard (availability, not approval)",
+      "fetched": "2026-12-24",
+      "tier": "clean",
+      "rules": [],
+      "trifecta_capable": false
+    },
+    {
+      "source": "Cursor guide — MCP for coding agents (local template)",
+      "url": "https://cursor.com/guides/coding-agent-mcp",
+      "kind": "local stdio template, unpinned placeholder package",
+      "fetched": "2026-12-24",
+      "tier": "tier2",
+      "rules": [
+        "unpinned_npx"
+      ],
+      "trifecta_capable": false
+    },
+    {
+      "source": "Cursor guide — MCP for coding agents (remote template)",
+      "url": "https://cursor.com/guides/coding-agent-mcp",
+      "kind": "remote template, loopback http",
+      "fetched": "2026-12-24",
+      "tier": "clean",
+      "rules": [],
+      "trifecta_capable": false
+    },
+    {
+      "source": "OpenAI Developers — Docs MCP quickstart",
+      "url": "https://developers.openai.com/learn/docs-mcp",
+      "kind": "remote https",
+      "fetched": "2026-12-24",
+      "tier": "clean",
+      "rules": [],
+      "trifecta_capable": false
+    }
+  ]
+}

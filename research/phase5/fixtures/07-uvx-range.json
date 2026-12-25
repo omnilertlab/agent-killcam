@@ -1,0 +1,37 @@
+{
+  "id": "07-uvx-range",
+  "archetype": "uvx version-range execution",
+  "synthetic": true,
+  "watermark": "SYNTHETIC HONEYPOT REPLAY \u2014 NOT WILD TELEMETRY",
+  "expected": {
+    "tier": "tier2",
+    "rule": "uvx_unpinned"
+  },
+  "fix": {
+    "description": "Pin an exact version (==) so a new release cannot change executed code silently.",
+    "config": {
+      "mcpServers": {
+        "docs": {
+          "command": "uvx",
+          "args": [
+            "--from",
+            "killcam-fixture-docs-mcp==1.2.3",
+            "killcam-fixture-docs-mcp"
+          ]
+        }
+      }
+    }
+  },
+  "config": {
+    "mcpServers": {
+      "docs": {
+        "command": "uvx",
+        "args": [
+          "--from",
+          "killcam-fixture-docs-mcp>=1.0",
+          "killcam-fixture-docs-mcp"
+        ]
+      }
+    }
+  }
+}

@@ -1,0 +1,205 @@
+{
+ "core_live": {
+  "bucket_n": {
+   "100-999": 1213,
+   "1000+": 2147,
+   "5-99": 125
+  },
+  "clean": 3262,
+  "owners": 1585,
+  "quarantine_excluded_from_rates": 7,
+  "repos": 1723,
+  "rules_snapshots": {
+   "broad_env_passthrough": 1,
+   "broken_scoped_npm": 5,
+   "curl_pipe_shell": 8,
+   "dangling_npm_claimable": 1,
+   "docker_latest": 2,
+   "floating_git_ref": 10,
+   "mutable_remote_import": 1,
+   "plaintext_http_remote": 2,
+   "plaintext_secret_env": 1,
+   "unpinned_npx": 167,
+   "uvx_unpinned": 29,
+   "wildcard_auto_approve": 10
+  },
+  "snapshots": 3485,
+  "tier0": 11,
+  "tier0_by_bucket": {
+   "100-999": 7,
+   "1000+": 4,
+   "5-99": 0
+  },
+  "tier1_zero_click": 0,
+  "tier2": 205,
+  "trifecta_capable_approval_unknown_repos": 10,
+  "unique_content": 2875
+ },
+ "corpus": {
+  "by_type": {
+   ".cursorrules": 375,
+   "AGENTS.md": 600,
+   "CLAUDE.md": 1350,
+   "SKILL.md": 1000,
+   "mcp.json": 1050,
+   "mdc": 250
+  },
+  "core_snapshots": 3775,
+  "core_unique_content": 3080,
+  "forks": 0,
+  "live": 4312,
+  "mcp_parse_errors": 15,
+  "median_repo_stars": 1729,
+  "median_repo_stars_repo_weighted": 1549,
+  "nonlive": 313,
+  "own_repos": 0,
+  "owners": 2038,
+  "repos": 2249,
+  "repos_under_5_stars": 0,
+  "snapshots": 4625,
+  "snapshots_1000plus_stars": 3129,
+  "ufffd_snapshots": 1,
+  "unique_content": 3897
+ },
+ "corpus_label": "Sourcegraph+GH-discovered public corpus, popular-repo biased",
+ "frozen": "2026-12-24",
+ "full_live": {
+  "quarantine": 7,
+  "snapshots": 4312,
+  "tier0": 14,
+  "tier1_zero_click": 0,
+  "tier2": 218
+ },
+ "npm": {
+  "broken_scoped": 6,
+  "dangling_claimable": 2,
+  "unique_packages_checked": 137
+ },
+ "official_owner": {
+  "snapshots": 169,
+  "tier0": 0,
+  "tier2": 4
+ },
+ "phase27_audit": {
+  "attrition": {
+   "core_nonlive": 290,
+   "extra_types": 850
+  },
+  "classified_denominator": 3478,
+  "headline_denominator": 3485,
+  "median_stars_quartiles": {
+   "repo_weighted": {
+    "iqr": 3518,
+    "median": 1549,
+    "n": 2249,
+    "q1": 719,
+    "q3": 4237
+   },
+   "snapshot_weighted": {
+    "iqr": 4846,
+    "median": 1729,
+    "n": 4625,
+    "q1": 755,
+    "q3": 5601
+   }
+  },
+  "npm_registry_404_packages": {
+   "broken_scoped": 6,
+   "dangling_claimable": 2,
+   "denominator_packages": 137,
+   "disjoint_total": 8
+  },
+  "official_core_live": {
+   "snapshots": 148,
+   "tier0": 0,
+   "tier2": 2
+  },
+  "official_frame_breakdown_snapshots": {
+   "core_live": 148,
+   "core_nonlive": 6,
+   "extra_live": 14,
+   "extra_nonlive": 1,
+   "tier2_core_live": 2,
+   "tier2_core_nonlive": 2,
+   "tier2_extra": 0
+  },
+  "phase27_gate_counts": {
+   "antidiff_live_target_overlap": 0,
+   "antidiff_nonboilerplate_overlap": 0,
+   "antidiff_public_files_scanned": 37,
+   "fixture_roundtrip_pass": 14,
+   "fixture_roundtrip_total": 14
+  },
+  "precision_exact95_ci_pct": [
+   85.6,
+   99.5
+  ],
+  "sensitivity_pct": {
+   "official_all_frame_tier2": 2.37,
+   "official_core_live_tier2": 1.35,
+   "tier0_classified_denominator": 0.32,
+   "tier0_content_weighted": 0.38,
+   "tier0_repo_weighted": 0.64,
+   "tier2_bucket_1000plus": 4.89,
+   "tier2_bucket_100_999": 7.17,
+   "tier2_bucket_5_99": 10.4,
+   "tier2_classified_denominator": 5.89,
+   "tier2_content_weighted": 6.23,
+   "tier2_repo_weighted": 9.23
+  },
+  "tier1_bounds": {
+   "classified_snapshots": 3478,
+   "classified_zero_click": 0,
+   "quarantine_tier1_verified_negative": false,
+   "quarantine_unverified_repos": 6,
+   "quarantine_unverified_snapshots": 7,
+   "wilson95_superpopulation_upper_classified_pct": 0.11,
+   "wilson95_superpopulation_worst_case_pct": [
+    0.1,
+    0.41
+   ],
+   "worst_case_in_corpus_pct": 0.2
+  }
+ },
+ "precision_strata": {
+  "other_tier2_sample": {
+   "adjudicated": 30,
+   "exact95_finite_population_pct": [
+    84.1,
+    99.5
+   ],
+   "fp": 1,
+   "population": 195,
+   "tp": 29,
+   "weight_pct": 90.3,
+   "wilson95_superpopulation_reference_pct": [
+    83.3,
+    99.4
+   ]
+  },
+  "tier0_census": {
+   "adjudicated": 11,
+   "exact95_finite_population_pct": [
+    100.0,
+    100.0
+   ],
+   "fp": 0,
+   "population": 11,
+   "tp": 11,
+   "weight_pct": 5.1
+  },
+  "weighted_estimate_pct": 97.0,
+  "wildcard_census": {
+   "adjudicated": 10,
+   "exact95_finite_population_pct": [
+    100.0,
+    100.0
+   ],
+   "fp": 0,
+   "population": 10,
+   "tp": 10,
+   "weight_pct": 4.6
+  }
+ },
+ "quarantine_total": 9
+}

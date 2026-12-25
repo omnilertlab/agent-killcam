@@ -1,0 +1,28 @@
+{
+  "id": "12-clean-hardened",
+  "archetype": "clean hardened config",
+  "synthetic": true,
+  "watermark": "SYNTHETIC HONEYPOT REPLAY \u2014 NOT WILD TELEMETRY",
+  "expected": {
+    "tier": "clean",
+    "rule": "none"
+  },
+  "fix": {
+    "description": "No fix required: exact pin, secret by reference, narrow read-only auto-approval."
+  },
+  "config": {
+    "mcpServers": {
+      "docs": {
+        "command": "npx",
+        "args": [
+          "-y",
+          "@killcam-fixture/docs-mcp@1.2.3"
+        ],
+        "env": {
+          "FIXTURE_API_KEY": "${FIXTURE_API_KEY}"
+        },
+        "autoApprove": []
+      }
+    }
+  }
+}

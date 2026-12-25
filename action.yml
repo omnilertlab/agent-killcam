@@ -1,0 +1,58 @@
+name: agent-killcam
+description: Guard MCP configs and agent rulefiles in pull requests — replay-grade tier findings, annotations, optional SARIF.
+author: OmniLertLab
+branding:
+  icon: video
+  color: red
+inputs:
+  paths:
+    description: Newline or comma separated files/directories to scan.
+    required: false
+    default: "."
+  fail-on:
+    description: "Fail threshold: tier0, tier1, tier2, or never. tier1 also fails tier0; tier2 fails any tier finding."
+    required: false
+    default: "tier1"
+  sarif-file:
+    description: Write SARIF 2.1.0 to this path (empty = do not write).
+    required: false
+    default: ""
+  upload-sarif:
+    description: Upload the SARIF file to GitHub code scanning (requires sarif-file and security-events write).
+    required: false
+    default: "false"
+  registry-online:
+    description: Check npm package existence online (dangling detection). Requires offline=false.
+    required: false
+    default: "false"
+  offline:
+    description: Offline guard (default true). registry-online=true with offline=true fails closed.
+    required: false
+    default: "true"
+outputs:
+  exit-code:
+    description: CLI exit code (0 clean, 1 tier2/truncated, 2 tier0/tier1, 3 error).
+    value: ${{ steps.scan.outputs.exit-code }}
+  worst-tier:
+    description: Worst tier found (clean, tier2, tier1, tier0).
+    value: ${{ steps.scan.outputs.worst-tier }}
+  findings:
+    description: Total finding count.
+    value: ${{ steps.scan.outputs.findings }}
+runs:
+  using: composite
+  steps:
+    - id: scan
+      shell: bash
+      env:
+        INPUT_PATHS: ${{ inputs.paths }}
+        INPUT_FAIL_ON: ${{ inputs.fail-on }}
+        INPUT_SARIF_FILE: ${{ inputs.sarif-file }}
+        INPUT_REGISTRY_ONLINE: ${{ inputs.registry-online }}
+        INPUT_OFFLINE: ${{ inputs.offline }}
+      run: node "$GITHUB_ACTION_PATH/action/run.mjs"
+    - if: ${{ inputs.upload-sarif == 'true' && inputs.sarif-file != '' && !cancelled() }}
+      uses: github/codeql-action/upload-sarif@107d1bed955603d0450c957e04541fd3660ec063 # v3
+      with:
+        sarif_file: ${{ inputs.sarif-file }}
+        category: agent-killcam

@@ -1,0 +1,12 @@
+title: "[Discussion] "
+labels: []
+body:
+  - type: markdown
+    attributes:
+      value: "Questions, ideas and show-and-tell. Bugs go to issues; security reports go through SECURITY.md. Never paste a real secret."
+  - type: textarea
+    id: topic
+    attributes:
+      label: Topic
+    validations:
+      required: true

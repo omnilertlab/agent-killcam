@@ -1,0 +1,8 @@
+blank_issues_enabled: false
+contact_links:
+  - name: Questions and ideas (Discussions)
+    url: https://github.com/omnilertlab/agent-killcam/discussions
+    about: Usage questions, ideas and show-and-tell belong in Discussions.
+  - name: Security vulnerability (private)
+    url: https://github.com/omnilertlab/agent-killcam/security/advisories/new
+    about: Report vulnerabilities privately. Never paste a real secret.
