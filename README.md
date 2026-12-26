@@ -198,7 +198,7 @@ never upgraded, never hidden — and a truncated scan shows grey
 - [Methodology](docs/methodology.md) · [Stats audit](docs/stats-audit.md)
 - [Action recipes](docs/action-recipes.md) · [Shield](docs/shield.md)
 - [Release & provenance](docs/release.md) · [Reproduce](REPRODUCE.md)
-- [Security policy](SECURITY.md) · [Contributing](CONTRIBUTING.md)
+- [Security policy](SECURITY.md) · [Contributing](CONTRIBUTING.md) · [Code of conduct](CODE_OF_CONDUCT.md)
 
 ## Licence
 
